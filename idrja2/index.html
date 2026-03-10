@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Be My Valentine 💖</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#f8d7da;
+font-family:Arial,sans-serif;
+text-align:center;
+overflow:hidden;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:420px;
+background:#fff0f3;
+padding:30px 20px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+h1{
+color:#c9184a;
+font-size:26px;
+margin-bottom:25px;
+}
+
+button{
+width:100%;
+padding:16px;
+font-size:20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.yes-button{
+background:#38b000;
+color:white;
+}
+
+.no-button{
+background:#d00000;
+color:white;
+}
+
+img{
+width:160px;
+max-width:80%;
+margin-top:20px;
+}
+
+/* ❤️ HEART ANIMATION */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:26px;
+animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Will you be my Valentine? 💘</h1>
+
+<button class="yes-button" onclick="handleYesClick()">Yes</button>
+<button class="no-button" onclick="handleNoClick()">No</button>
+
+<img src="https://media.tenor.com/2roX3uxz_68AAAAj/cute-cat.gif">
+</div>
+
+<script>
+const messages=[
+"Үгүй гэдэгтээ итгэлтэй байна уу? 🥺",
+"Үнэхээр итгэлтэй байна уу? 😢",
+"Дахиад боддоо 😭",
+"Би гуниглах нь ээ 💔",
+"Сүүлчийн боломж 😳",
+"Хөөрхөн байна уу?🥹"
+];
+
+let messageIndex=0;
+
+function handleNoClick(){
+const noButton=document.querySelector(".no-button");
+const yesButton=document.querySelector(".yes-button");
+
+noButton.textContent=messages[messageIndex];
+messageIndex=(messageIndex+1)%messages.length;
+
+const currentSize=parseFloat(window.getComputedStyle(yesButton).fontSize);
+yesButton.style.fontSize=`${currentSize*1.2}px`;
+}
+
+/* ❤️ CREATE HEART */
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),4000);
+}
+
+function handleYesClick(){
+document.body.innerHTML=`
+<div style="
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+width:100vw;
+background:#ffccd5;
+padding:20px;
+text-align:center;
+">
+
+<h1 style="color:#c9184a;font-size:38px;">💖💖💖</h1>
+
+<img src="https://media.tenor.com/0AVbKGY_MxMAAAAj/love-cute.gif" width="200">
+
+<img src="myphoto.jpg"
+style="
+margin-top:20px;
+width:220px;
+max-width:80%;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+">
+
+</div>
+`;
+
+setInterval(createHeart,200);
+}
+</script>
+
+</body>
+</html>
